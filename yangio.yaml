@@ -1,10 +1,10 @@
 slug: cncbs
 name: Luyện thi Chế biến Sữa
-tagline: Ôn thi Chế biến Sữa với 160 câu hỏi và tài liệu 7 chương
+tagline: Ôn thi Chế biến Sữa với 210 câu hỏi và tài liệu 8 chương
 url: https://cncbs.yangio.id.vn/
 status: live
 visibility: public
-description: 'Web ôn thi học phần Công nghệ Chế biến Sữa: luyện tập, thi thử có đồng hồ và đọc tài liệu 7 chương ngay trên trình duyệt, không cần backend.'
+description: 'Web ôn thi học phần Công nghệ Chế biến Sữa: luyện tập, thi thử có đồng hồ và đọc tài liệu 8 chương ngay trên trình duyệt, không cần backend.'
 tags:
   - ôn-thi
   - chế-biến-sữa
@@ -15,7 +15,7 @@ tech:
   - vite
   - pwa
 hosting: github-pages
-updated: '2026-11-09'
+updated: '2026-11-29'
 version: 0.1.0
 icon: 🥛
 auth: none

@@ -1,6 +1,6 @@
 # Luyện thi Công nghệ Chế biến Sữa
 
-Web ôn thi môn **Công nghệ Chế biến Sữa** (mã học phần **210339**): 160 câu hỏi từ 3 đề và một tài liệu đọc 8 chương (63.884 từ), chạy hoàn toàn phía trình duyệt, không cần backend.
+Web ôn thi môn **Công nghệ Chế biến Sữa** (mã học phần **210339**): 210 câu hỏi từ 4 đề và một tài liệu đọc 8 chương (63.884 từ), chạy hoàn toàn phía trình duyệt, không cần backend.
 
 ## Chế độ
 

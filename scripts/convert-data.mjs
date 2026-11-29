@@ -21,6 +21,12 @@ const SOURCES = [
     path: resolve(sourcesDir, 'gemini-code-1793874992421.json'),
     title: 'Kỹ thuật Thực phẩm 2 (giữa kỳ)',
   },
+  {
+    id: 'ma-de-101',
+    path: resolve(sourcesDir, 'ma-de-101-2024-2025.dsl.md'),
+    title: 'Kiểm tra Công nghệ chế biến sữa 2024-2025 — Mã đề 101',
+    format: 'dsl',
+  },
 ];
 
 const norm = (s) =>
@@ -134,7 +140,54 @@ function fromThiLan1(raw) {
   return q;
 }
 
+// DSL của HQT Quiz: "Câu N: ... [Points: n]", đáp án A-D, dấu * trước đáp án đúng.
+function fromDsl(text) {
+  const out = [];
+  let cur = null;
+  for (const line of text.split(/\r?\n/)) {
+    const s = line.trim();
+    const head = /^Câu\s+(\d+):\s*(.*)$/.exec(s);
+    if (head) {
+      cur = {
+        id: head[1],
+        type: 'single',
+        text: head[2].replace(/\s*\[Points:[^\]]*\]\s*$/, '').trim(),
+        options: [],
+        answers: [],
+      };
+      out.push(cur);
+      continue;
+    }
+    if (!cur) continue;
+    const opt = /^(\*?)([A-D])\.\s*(.*)$/.exec(s);
+    if (opt) {
+      cur.options.push({ key: opt[2], text: opt[3].trim() });
+      if (opt[1]) cur.answers.push(opt[2]);
+    }
+  }
+  return out;
+}
+
 const banks = SOURCES.map((src, i) => {
+  if (src.format === 'dsl') {
+    const questions = fromDsl(readFileSync(src.path, 'utf8'));
+    questions.forEach((q) => {
+      q.id = `${src.id}-${q.id}`;
+      q.bank = src.id;
+      q.group = i + 1;
+    });
+    return {
+      id: src.id,
+      title: src.title,
+      short: src.title,
+      source: src.path,
+      truncated: false,
+      group: i + 1,
+      total: questions.length,
+      declared: questions.length,
+      questions,
+    };
+  }
   const text = readFileSync(src.path, 'utf8');
   let parsed = null;
   try {
